@@ -1,0 +1,986 @@
+/* Design Tokens & Theme Setup */
+:root {
+  --primary-hue: 345; /* Crimson/Rose */
+  --primary: hsl(var(--primary-hue), 85%, 60%);
+  --primary-hover: hsl(var(--primary-hue), 85%, 50%);
+  --primary-glow: hsla(var(--primary-hue), 85%, 60%, 0.4);
+  
+  --bg-dark: hsl(230, 20%, 8%);
+  --bg-dark-rgb: 15, 17, 26;
+  --card-bg: rgba(255, 255, 255, 0.07);
+  --card-border: rgba(255, 255, 255, 0.12);
+  
+  --text: hsl(0, 0%, 96%);
+  --text-muted: hsl(0, 0%, 75%);
+  --gold: hsl(45, 100%, 60%);
+  --gold-glow: hsla(45, 100%, 60%, 0.45);
+  
+  --spotify-green: hsl(141, 73%, 42%);
+  --spotify-green-hover: hsl(141, 73%, 37%);
+  
+  --transition-smooth: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --font-sans: 'Outfit', sans-serif;
+  --font-serif: 'Playfair Display', serif;
+  --font-letter: 'Dancing Script', cursive;
+}
+
+/* Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-dark);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.2);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--primary-glow);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+}
+
+/* Floating Hearts Background */
+.hearts-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.floating-heart {
+  position: absolute;
+  color: hsla(var(--primary-hue), 85%, 60%, 0.15);
+  font-size: 1.5rem;
+  animation: floatUp 8s linear infinite;
+  user-select: none;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(105vh) rotate(0deg) scale(0.8);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-10vh) rotate(360deg) scale(1.2);
+    opacity: 0;
+  }
+}
+
+/* Glassmorphism Card Container */
+.glass {
+  background: var(--card-bg);
+  backdrop-filter: blur(16px) saturate(120%);
+  -webkit-backdrop-filter: blur(16px) saturate(120%);
+  border: 1px solid var(--card-border);
+  box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.4),
+              inset 0 1px 1px 0 rgba(255, 255, 255, 0.1);
+  border-radius: 28px;
+}
+
+.main-container {
+  width: 90%;
+  max-width: 480px;
+  padding: 35px 25px;
+  text-align: center;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: fadeIn 0.8s ease-out;
+  position: relative;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Headers */
+.app-header h1 {
+  font-family: var(--font-serif);
+  font-size: 2.5rem;
+  margin-bottom: 8px;
+  background: linear-gradient(135deg, #fff 30%, var(--primary) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 8px var(--primary-glow));
+}
+
+.subtitle {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+  margin-bottom: 25px;
+  padding: 0 10px;
+}
+
+/* Chance Tracker */
+.chance-tracker {
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: 18px;
+  padding: 12px 20px;
+  width: 100%;
+  margin-bottom: 35px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.hearts-row {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.heart-tracker-icon {
+  font-size: 1.5rem;
+  color: var(--primary);
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.3s;
+  filter: drop-shadow(0 0 5px var(--primary-glow));
+}
+
+.heart-tracker-icon.broken {
+  transform: scale(0.8) rotate(-15deg);
+  opacity: 0.45;
+  color: var(--text-muted);
+  filter: none;
+}
+
+.chance-text {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+/* 3D Dice Scene (CSS 3D Cube) */
+.dice-scene {
+  width: 200px;
+  height: 200px;
+  perspective: 600px;
+  margin-bottom: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.cube {
+  width: 120px;
+  height: 120px;
+  position: relative;
+  transform-style: preserve-3d;
+  transform: rotateX(-22deg) rotateY(45deg);
+  transition: transform 3.5s cubic-bezier(0.15, 0.85, 0.15, 1);
+}
+
+/* Slow preview rotation before game starts */
+.cube.preview-active {
+  animation: previewRotate 20s linear infinite;
+}
+
+@keyframes previewRotate {
+  0% {
+    transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+  }
+  50% {
+    transform: rotateX(180deg) rotateY(180deg) rotateZ(90deg);
+  }
+  100% {
+    transform: rotateX(360deg) rotateY(360deg) rotateZ(180deg);
+  }
+}
+
+.cube-face {
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  box-shadow: inset 0 0 15px rgba(255, 255, 255, 0.2), 0 0 15px rgba(0, 0, 0, 0.3);
+}
+
+.face-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 10px;
+  text-align: center;
+}
+
+.face-content .icon {
+  font-size: 2.2rem;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+.face-content .label {
+  font-size: 0.72rem;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: #fff;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+/* Cube Rotations per Face */
+.face-front  { transform: rotateY(0deg) translateZ(60px); background: linear-gradient(135deg, #ff4757, #ff6b81); }
+.face-back   { transform: rotateY(180deg) translateZ(60px); background: linear-gradient(135deg, #a55eea, #db27c8); }
+.face-right  { transform: rotateY(90deg) translateZ(60px); background: linear-gradient(135deg, #ff4757, #ff6b81); }
+.face-left   { transform: rotateY(-90deg) translateZ(60px); background: linear-gradient(135deg, #e67e22, #f39c12); }
+.face-top    { transform: rotateX(90deg) translateZ(60px); background: linear-gradient(135deg, #ff4757, #ff6b81); }
+.face-bottom { transform: rotateX(-90deg) translateZ(60px); background: linear-gradient(135deg, #1dd1a1, #10ac84); }
+
+/* Buttons & Controls */
+.actions {
+  width: 100%;
+}
+
+.btn-primary {
+  font-family: var(--font-sans);
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: white;
+  background: linear-gradient(135deg, var(--primary) 0%, #db2777 100%);
+  border: none;
+  padding: 14px 28px;
+  border-radius: 50px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  box-shadow: 0 4px 15px var(--primary-glow);
+  transition: var(--transition-smooth);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px var(--primary-glow);
+  background: linear-gradient(135deg, var(--primary-hover) 0%, #be185d 100%);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-secondary {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 12px 24px;
+  border-radius: 50px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  margin-top: 15px;
+  transition: var(--transition-smooth);
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Dialog/Modal Layouts */
+.glass-modal {
+  border: none;
+  background: rgba(18, 14, 28, 0.85);
+  backdrop-filter: blur(25px) saturate(110%);
+  -webkit-backdrop-filter: blur(25px) saturate(110%);
+  border-radius: 28px;
+  padding: 30px;
+  max-width: 440px;
+  width: 90%;
+  color: white;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6),
+              inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  outline: none;
+  margin: auto;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.glass-modal::backdrop {
+  background: rgba(5, 3, 10, 0.65);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* Modal Open/Close Animations */
+.glass-modal[open] {
+  animation: modalIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes modalIn {
+  from { opacity: 0; transform: scale(0.9) translateY(20px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.modal-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.modal-icon {
+  font-size: 3.5rem;
+  margin-bottom: 20px;
+}
+
+.header-heart {
+  color: var(--primary);
+  filter: drop-shadow(0 0 10px var(--primary-glow));
+}
+
+.glass-modal h2 {
+  font-family: var(--font-serif);
+  font-size: 1.8rem;
+  margin-bottom: 12px;
+}
+
+.glass-modal p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+
+.btn-modal {
+  margin-top: 10px;
+}
+
+/* Golden Card for Pix */
+.golden-card {
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.text-gold {
+  color: var(--gold);
+  text-shadow: 0 0 10px var(--gold-glow);
+}
+
+.pix-key-box {
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 16px;
+  padding: 15px;
+  width: 100%;
+  margin-bottom: 20px;
+  border: 1px solid rgba(245, 158, 11, 0.15);
+  text-align: left;
+}
+
+.pix-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.pix-key-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.pix-key-row input {
+  flex-grow: 1;
+  background: transparent;
+  border: none;
+  color: white;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+  outline: none;
+}
+
+.btn-icon {
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  transition: var(--transition-smooth);
+  position: relative;
+}
+
+.btn-icon:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+#copy-text {
+  position: absolute;
+  top: -30px;
+  right: 0;
+  background: var(--gold);
+  color: black;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 6px;
+  pointer-events: none;
+  white-space: nowrap;
+  animation: fadeIn 0.2s ease;
+}
+
+/* Envelope & Letter Modal Styles */
+.letter-modal {
+  max-width: 480px;
+}
+
+.letter-content {
+  overflow: visible;
+}
+
+.envelope-wrapper {
+  position: relative;
+  width: 300px;
+  height: 200px;
+  background: #f1c40f;
+  border-radius: 0 0 12px 12px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+  margin: 60px auto 30px;
+  perspective: 1000px;
+}
+
+.envelope {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: #f39c12;
+  border-radius: 0 0 12px 12px;
+  z-index: 1;
+}
+
+.envelope::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 100px 150px 100px 150px;
+  border-color: transparent #e67e22 #e67e22 #e67e22;
+  border-radius: 0 0 12px 12px;
+}
+
+.flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 100px 150px 0 150px;
+  border-color: #f39c12 transparent transparent transparent;
+  transform-origin: top;
+  z-index: 4;
+  transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.pocket {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+}
+
+.letter {
+  position: absolute;
+  bottom: 15px;
+  left: 15px;
+  width: 270px;
+  height: 170px;
+  background: #fcfcfc;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  z-index: 1;
+  transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1) 0.3s, z-index 0.1s linear 0.5s;
+  overflow: hidden;
+  text-align: left;
+  transform: translateY(0);
+}
+
+.letter-inner {
+  font-family: var(--font-letter);
+  color: #2c3e50;
+  font-size: 1.15rem;
+  line-height: 1.4;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.letter-title {
+  font-weight: 700;
+  font-size: 1.3rem;
+  margin-bottom: 5px;
+  color: var(--primary-hover);
+}
+
+.letter-paragraph {
+  margin-bottom: 5px;
+  font-weight: 500;
+}
+
+.letter-signature {
+  font-weight: 700;
+  font-size: 1.25rem;
+  align-self: flex-end;
+}
+
+/* Envelope Open State */
+.envelope-wrapper.open .flap {
+  transform: rotateX(180deg);
+  z-index: 0;
+}
+
+.envelope-wrapper.open .letter {
+  transform: translateY(-130px) scaleY(1.5) scaleX(1.1);
+  z-index: 5;
+  height: 220px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.35);
+  overflow-y: auto;
+}
+
+.envelope-wrapper.open .letter-inner {
+  font-size: 0.9rem;
+}
+
+.letter-actions {
+  display: flex;
+  gap: 15px;
+  width: 100%;
+  justify-content: center;
+  margin-top: 15px;
+}
+
+/* Spotify Theme Modal Styles */
+.spotify-modal {
+  background: #121212;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  max-width: 390px;
+  padding: 24px;
+}
+
+.spotify-content {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.spotify-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  color: var(--text-muted);
+  margin-bottom: 25px;
+}
+
+.spotify-header .music-icon {
+  color: var(--spotify-green);
+}
+
+.album-art-container {
+  position: relative;
+  width: 220px;
+  height: 220px;
+  margin: 0 auto 30px;
+  border-radius: 12px;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.7);
+  perspective: 600px;
+}
+
+.album-art {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+  transition: transform 0.5s ease;
+  z-index: 2;
+  position: relative;
+}
+
+.vinyl-record {
+  position: absolute;
+  top: 10px;
+  right: -50px;
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, #333 10%, #111 11%, #111 25%, #222 26%, #222 45%, #000 46%);
+  border-radius: 50%;
+  z-index: 1;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+  transition: right 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.vinyl-record::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 60px;
+  height: 60px;
+  background: var(--spotify-green);
+  border-radius: 50%;
+  border: 4px solid #000;
+}
+
+/* Playing State for Vinyl and Album Cover */
+.spotify-modal.playing .vinyl-record {
+  right: -90px;
+  animation: spin 3s linear infinite 0.6s;
+}
+
+.spotify-modal.playing .album-art {
+  transform: translateX(-20px);
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.song-details {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-align: left;
+  width: 100%;
+  margin-bottom: 22px;
+}
+
+.song-info h2 {
+  font-family: var(--font-sans);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 4px;
+}
+
+.song-info p {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 0;
+}
+
+.btn-like {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: var(--text-muted);
+  transition: var(--transition-smooth);
+}
+
+.btn-like.liked .heart-icon {
+  fill: var(--primary);
+  color: var(--primary);
+  filter: drop-shadow(0 0 6px var(--primary-glow));
+}
+
+/* Spotify Audio Seek Bar */
+.progress-container {
+  width: 100%;
+  margin-bottom: 25px;
+}
+
+.time-stamps {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.seek-slider {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.15);
+  outline: none;
+  cursor: pointer;
+  transition: height 0.1s;
+}
+
+.seek-slider:hover {
+  height: 6px;
+}
+
+.seek-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--spotify-green);
+  cursor: pointer;
+  transition: transform 0.1s;
+}
+
+.seek-slider:hover::-webkit-slider-thumb {
+  transform: scale(1.25);
+}
+
+/* Spotify Player Controls */
+.player-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  margin-bottom: 25px;
+}
+
+.control-btn {
+  background: transparent;
+  border: none;
+  color: var(--text);
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.control-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.control-btn:hover:not(:disabled) {
+  color: var(--spotify-green);
+}
+
+.play-btn {
+  background: white;
+  color: black !important;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.play-btn:hover {
+  transform: scale(1.06);
+  background: white;
+}
+
+.play-btn:active {
+  transform: scale(0.96);
+}
+
+.control-btn.active {
+  color: var(--spotify-green);
+}
+
+/* Volume Slider Footer */
+.spotify-footer-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 25px;
+  padding: 0 10px;
+}
+
+.volume-slider {
+  -webkit-appearance: none;
+  flex-grow: 1;
+  height: 3px;
+  border-radius: 1.5px;
+  background: rgba(255, 255, 255, 0.1);
+  outline: none;
+  cursor: pointer;
+}
+
+.volume-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: white;
+  cursor: pointer;
+}
+
+.volume-slider:hover::-webkit-slider-thumb {
+  background: var(--spotify-green);
+}
+
+/* Lyrics Card styling inside Spotify Modal */
+.lyrics-card {
+  background: linear-gradient(180deg, #1e3c72 0%, #1e1e24 100%);
+  border-radius: 12px;
+  padding: 20px;
+  text-align: left;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.lyrics-card h3 {
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: white;
+  margin-bottom: 12px;
+}
+
+.lyrics-line {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.35);
+  margin-bottom: 8px;
+  transition: color 0.3s;
+}
+
+.lyrics-line.active {
+  color: #1dd1a1;
+  text-shadow: 0 0 10px rgba(29, 209, 161, 0.3);
+}
+
+.mt-20 {
+  margin-top: 20px;
+}
+
+/* Extra animations */
+.animate-bounce {
+  animation: bounce 1.8s infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@media (max-width: 400px) {
+  .main-container {
+    padding: 25px 15px;
+  }
+  .app-header h1 {
+    font-size: 2.1rem;
+  }
+  .album-art-container {
+    width: 180px;
+    height: 180px;
+  }
+  .vinyl-record {
+    width: 160px;
+    height: 160px;
+  }
+}
+
+/* Spotify-style scrolling lyrics in Letter modal */
+.letter-lyrics-container {
+  width: 100%;
+  height: 180px;
+  overflow: hidden;
+  position: relative;
+  margin: 20px 0;
+  background: rgba(0, 0, 0, 0.4);
+  border-radius: 16px;
+  padding: 15px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+}
+
+.lyrics-wrapper {
+  transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  text-align: center;
+  padding: 80px 0; /* Centering helper */
+}
+
+.lyric-line {
+  font-family: var(--font-sans);
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.25);
+  transition: color 0.4s ease, transform 0.4s ease, filter 0.4s ease;
+  filter: blur(0.5px);
+  margin-bottom: 0;
+}
+
+.lyric-line.active {
+  color: var(--primary);
+  filter: blur(0);
+  transform: scale(1.06);
+  text-shadow: 0 0 12px var(--primary-glow);
+}
+
+.letter-intro {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  margin-bottom: 0;
+}
+

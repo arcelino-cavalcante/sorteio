@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dado do Amor 💖</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💖</text></svg>">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons for premium UI look -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Floating Hearts Background Container -->
+  <div class="hearts-background" id="hearts-bg"></div>
+
+  <!-- Main Container -->
+  <main class="main-container glass">
+    <header class="app-header">
+      <h1 class="glow-text">Dado do Amor</h1>
+      <p class="subtitle">Gire e descubra as surpresas que o amor preparou para você!</p>
+    </header>
+
+    <!-- Chance Tracker -->
+    <div class="chance-tracker">
+      <div class="hearts-row" id="hearts-row">
+        <!-- Will be dynamically populated with 6 hearts -->
+      </div>
+      <p class="chance-text" id="chance-text">Chances restantes: 6 de 6</p>
+    </div>
+
+    <!-- 3D Dice Scene -->
+    <div class="dice-scene">
+      <div class="cube preview-active" id="cube">
+        <!-- Face 1: Tente Novamente -->
+        <div class="cube-face face-front">
+          <div class="face-content">
+            <span class="icon">💔</span>
+            <span class="label">Não foi dessa vez</span>
+          </div>
+        </div>
+        <!-- Face 2: Carta de Amor -->
+        <div class="cube-face face-back">
+          <div class="face-content">
+            <span class="icon">✉️</span>
+            <span class="label">Uma Carta</span>
+          </div>
+        </div>
+        <!-- Face 3: Jantar Especial -->
+        <div class="cube-face face-right">
+          <div class="face-content">
+            <span class="icon">🍽️</span>
+            <span class="label">Jantar Especial</span>
+          </div>
+        </div>
+        <!-- Face 4: Pix de R$ 100 -->
+        <div class="cube-face face-left">
+          <div class="face-content">
+            <span class="icon">💵</span>
+            <span class="label">Pix R$ 100</span>
+          </div>
+        </div>
+        <!-- Face 5: Pix de R$ 200 -->
+        <div class="cube-face face-top">
+          <div class="face-content">
+            <span class="icon">💰</span>
+            <span class="label">Pix R$ 200</span>
+          </div>
+        </div>
+        <!-- Face 6: Música -->
+        <div class="cube-face face-bottom">
+          <div class="face-content">
+            <span class="icon">🎵</span>
+            <span class="label">Nossa Música</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="actions">
+      <button id="roll-button" class="btn-primary">
+        <i data-lucide="dices"></i> Girar o Dado!
+      </button>
+      <button id="reset-button" class="btn-secondary hidden">
+        <i data-lucide="rotate-ccw"></i> Recomeçar Jogo
+      </button>
+    </div>
+  </main>
+
+  <!-- Modals -->
+
+  <!-- 1. Welcome Modal -->
+  <dialog id="welcome-modal" class="glass-modal">
+    <div class="modal-content">
+      <div class="modal-icon header-heart">❤️</div>
+      <h2>Feliz Dia dos Namorados!</h2>
+      <p>Bem-vinda ao seu jogo especial, meu amor! 💖</p>
+      <p>Preparei este **Dado do Amor** exclusivamente para você. Você tem **6 chances** para girar o dado e revelar os presentes e mensagens que guardei aqui.</p>
+      <p>Clique no botão abaixo para começar e que a sorte do nosso amor esteja com você!</p>
+      <button id="start-game-btn" class="btn-primary btn-modal">
+        Começar 💖
+      </button>
+    </div>
+  </dialog>
+
+  <!-- 2. Try Again Modal -->
+  <dialog id="try-again-modal" class="glass-modal">
+    <div class="modal-content">
+      <div class="modal-icon animate-bounce">🥺</div>
+      <h2>Não foi dessa vez, meu amor!</h2>
+      <p id="try-again-text">Ah, o dado não colaborou agora... Mas calma, o amor é persistente!</p>
+      <p>Você ainda tem chances. Que tal tentar mais uma vez?</p>
+      <button id="try-again-close-btn" class="btn-primary btn-modal">
+        Girar Novamente
+      </button>
+    </div>
+  </dialog>
+
+  <!-- 3. Pix Modal (R$ 100) -->
+  <dialog id="pix-modal" class="glass-modal">
+    <div class="modal-content golden-card">
+      <div class="sparkles-container"></div>
+      <div class="modal-icon text-gold">🎉</div>
+      <h2 class="text-gold">Você Ganhou R$ 100!</h2>
+      <p>Parabéns, Maria Acioli! O dado caiu no prêmio do Pix! 💵💖</p>
+      <p>Um presente do seu amor para você gastar com o que quiser. Vou fazer a transferência para você agora mesmo!</p>
+      <button id="pix-close-btn" class="btn-primary btn-modal">
+        Resgatar e Continuar
+      </button>
+    </div>
+  </dialog>
+
+  <!-- 4. Love Letter Modal -->
+  <dialog id="letter-modal" class="glass-modal letter-modal">
+    <div class="modal-content letter-content">
+      <div class="modal-icon header-heart animate-bounce">✉️</div>
+      <h2>Sua Carta de Amor</h2>
+      <p class="letter-intro">Escrevi uma carta especial para você, Maria Acioli... 💖</p>
+      
+      <!-- Spotify-style scrolling lyrics/text container -->
+      <div class="letter-lyrics-container" id="letter-lyrics-container">
+        <div class="lyrics-wrapper" id="lyrics-wrapper">
+          <p class="lyric-line">Maria Acioli, meu amor...</p>
+          <p class="lyric-line">Estar ao seu lado é a melhor parte dos meus dias.</p>
+          <p class="lyric-line">Cada momento nosso é único e cheio de carinho.</p>
+          <p class="lyric-line">Obrigado por ser essa namorada incrível, doce e parceira.</p>
+          <p class="lyric-line">Escrevi uma carta especial para te dizer tudo o que sinto...</p>
+          <p class="lyric-line">Com palavras simples, mas cheias de amor verdadeiro.</p>
+          <p class="lyric-line">E para ser ainda mais especial, vou te entregar ela pessoalmente agora mesmo! ❤️</p>
+        </div>
+      </div>
+
+      <button id="letter-close-btn" class="btn-primary btn-modal">
+        Vou ler 💖
+      </button>
+    </div>
+  </dialog>
+
+  <!-- Jantar Especial Modal -->
+  <dialog id="jantar-modal" class="glass-modal">
+    <div class="modal-content">
+      <div class="modal-icon animate-bounce">🍽️</div>
+      <h2>Você Ganhou um Jantar Especial!</h2>
+      <p>Parabéns, Maria Acioli! 🍽️✨</p>
+      <p>Prepare o seu melhor look, pois eu vou te levar para um jantar incrível e super romântico, no lugar que você escolher!</p>
+      <button id="jantar-close-btn" class="btn-primary btn-modal">
+        Continuar Jogando 💖
+      </button>
+    </div>
+  </dialog>
+
+  <!-- Pix R$ 200 Modal -->
+  <dialog id="pix-200-modal" class="glass-modal">
+    <div class="modal-content golden-card">
+      <div class="sparkles-container"></div>
+      <div class="modal-icon text-gold">💰</div>
+      <h2 class="text-gold">Você Ganhou R$ 200!</h2>
+      <p>Parabéns, Maria Acioli! Você tirou o prêmio em dobro! 💰💖</p>
+      <p>Mais um Pix especial de R$ 200 para você gastar como preferir. Já estou preparando a transferência!</p>
+      <button id="pix-200-close-btn" class="btn-primary btn-modal">
+        Resgatar e Continuar
+      </button>
+    </div>
+  </dialog>
+
+  <!-- 5. Spotify Music Modal -->
+  <dialog id="music-modal" class="glass-modal spotify-modal">
+    <div class="modal-content spotify-content">
+      <!-- Spotify header -->
+      <div class="spotify-header">
+        <i data-lucide="music" class="music-icon"></i>
+        <span>TOCANDO DE SUA PLAYLIST</span>
+        <i data-lucide="more-vertical" class="menu-icon"></i>
+      </div>
+
+      <!-- Album Art (Generated Image) -->
+      <div class="album-art-container">
+        <img src="album_cover.png" alt="Capa do Álbum" class="album-art" id="player-album-art">
+        <div class="vinyl-record" id="vinyl-record"></div>
+      </div>
+
+      <!-- Song Details -->
+      <div class="song-details">
+        <div class="song-info">
+          <h2 id="song-title">Nossa Canção de Amor</h2>
+          <p id="song-artist">Luna & Orion (Nós Dois)</p>
+        </div>
+        <button id="like-btn" class="btn-like">
+          <i data-lucide="heart" class="heart-icon"></i>
+        </button>
+      </div>
+
+      <!-- Custom Audio Control elements -->
+      <audio id="love-audio" src="musica.mp3" preload="auto"></audio>
+
+      <!-- Progress Area -->
+      <div class="progress-container">
+        <div class="time-stamps">
+          <span id="current-time">0:00</span>
+          <span id="total-time">3:42</span>
+        </div>
+        <input type="range" id="seek-slider" class="seek-slider" value="0" min="0" max="100">
+      </div>
+
+      <!-- Player Control buttons -->
+      <div class="player-controls">
+        <button class="control-btn shuffle-btn" disabled>
+          <i data-lucide="shuffle"></i>
+        </button>
+        <button class="control-btn prev-btn" id="prev-btn">
+          <i data-lucide="skip-back"></i>
+        </button>
+        <button class="control-btn play-btn" id="play-pause-btn">
+          <i data-lucide="play" id="play-icon"></i>
+        </button>
+        <button class="control-btn next-btn" id="next-btn">
+          <i data-lucide="skip-forward"></i>
+        </button>
+        <button class="control-btn repeat-btn" id="loop-btn">
+          <i data-lucide="repeat"></i>
+        </button>
+      </div>
+
+      <!-- Extra controls (Volume, etc.) -->
+      <div class="spotify-footer-controls">
+        <i data-lucide="volume-1"></i>
+        <input type="range" id="volume-slider" class="volume-slider" value="80" min="0" max="100">
+        <i data-lucide="volume-2"></i>
+      </div>
+
+      <!-- Lyrics / Romantic Message card inside Player -->
+      <div class="lyrics-card">
+        <h3>Letra da Música</h3>
+        <p class="lyrics-line active">"Ver o céu estrelado e segurar sua mão..."</p>
+        <p class="lyrics-line">"Cada compasso meu é pra você ouvir."</p>
+        <p class="lyrics-line">"Nosso amor é canção que nunca vai sumir."</p>
+      </div>
+
+      <button id="music-close-btn" class="btn-primary btn-modal mt-20">
+        Finalizar Jogo ❤️
+      </button>
+    </div>
+  </dialog>
+
+  <!-- JS Scripts -->
+  <script src="script.js"></script>
+</body>
+</html>
