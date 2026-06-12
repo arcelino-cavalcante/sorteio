@@ -145,6 +145,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Stop preview rotation
     cube.classList.remove('preview-active');
+    
+    // Force reflow to reset transition state
+    void cube.offsetHeight;
 
     // Define target face based on current step
     const targetFace = stepToFace[currentRoll];
